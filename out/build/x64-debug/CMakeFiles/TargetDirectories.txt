@@ -1,0 +1,3 @@
+C:/Users/matej/source/repos/semestralka/out/build/x64-debug/CMakeFiles/semestralka.dir
+C:/Users/matej/source/repos/semestralka/out/build/x64-debug/CMakeFiles/edit_cache.dir
+C:/Users/matej/source/repos/semestralka/out/build/x64-debug/CMakeFiles/rebuild_cache.dir
