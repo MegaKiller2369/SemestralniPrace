@@ -13,16 +13,16 @@ int test = 0;
 int vek = 0;
 
 int main() {
-	printf("Zadejte jmeno: ");
-	scanf_s("%s", jmeno, sizeof(jmeno));
-	printf("\n");
+	printf("Zadejte jmeno: \n");
+	scanf("%49s", jmeno);
+
 
 	printf("Zadejte vek: ");
-	scanf_s("%d", &vek);
+	scanf("%d", &vek);
 	printf("\n");
 
 	printf("Zadejte pohlavi: ");
-	scanf_s("%s", pohlavi, sizeof(pohlavi));
+	scanf("%49s", pohlavi);
 	printf("\n");
 
     printf("\nVyber si test:\n");
