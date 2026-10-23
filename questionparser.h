@@ -19,6 +19,5 @@ extern int questionCount;
 
 void getParseQuestion(char **text, int count);
 void parseQuestions(FILE *file);
-bool parseAnswer(Question *question, const char *value);
 
 #endif
