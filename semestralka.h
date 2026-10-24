@@ -1,8 +1,18 @@
-﻿// semestralka.h: Soubor k zahrnutí pro standardní systémové soubory k zahrnutí
-// nebo soubory k zahrnutí specifické pro projekt.
+﻿#ifndef SEMESTRALKA_H
+#define SEMESTRALKA_H
 
-#pragma once
+#include "questionparser.h"
+#include <stdbool.h>
+#include <stdio.h>
 
-#include <iostream>
+extern char jmeno[50];
+extern char pohlavi[50];
+extern int test;
+extern int vek;
 
-// TODO: Zde odkažte na dodatečné hlavičky, které program vyžaduje.
+extern FILE *testFile;
+
+int main();
+void prihlaseniUzivatele(void);
+
+#endif

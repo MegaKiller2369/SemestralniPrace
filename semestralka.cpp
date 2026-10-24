@@ -1,30 +1,32 @@
-﻿// semestralka.cpp: Definuje vstupní bod pro aplikaci.
-//
-#include <stdio.h>
+﻿#include "semestralka.h"
+#include "questionparser.h"
 #include <stdbool.h>
-#include "semestralka.h"
+#include <stdio.h>
 
-using namespace std;
+#define filename "./test1.txt"
 
 char jmeno[50] = "";
 char pohlavi[50] = "";
 int test = 0;
-
 int vek = 0;
 
+FILE *testFile = NULL;
+
 int main() {
-	printf("Zadejte jmeno: \n");
-	scanf("%49s", jmeno);
+  testFile = fopen(filename, "r");
+  if (testFile == NULL) {
+    printf("The file is not opened.");
+    return 1;
+  }
 
+  parseQuestions(testFile);
+  printf("Questions were parsed successfully!");
 
-	printf("Zadejte vek: ");
-	scanf("%d", &vek);
-	printf("\n");
-
-	printf("Zadejte pohlavi: ");
-	scanf("%49s", pohlavi);
-	printf("\n");
-
+  if (fclose(testFile) != 0) {
+    perror("Error closing file");
+    return 1;
+  }
+  /**
     printf("\nVyber si test:\n");
     printf("1 - Test 1\n");
     printf("2 - Test 2\n");
@@ -64,7 +66,20 @@ int main() {
           printf("Neplatna volba. Vyber cislo od 1 do 5.\n");
           break;
     }
- 
+    */
 
-	return 0;
+  return 0;
+}
+
+void prihlaseniUzivatele(void) {
+  printf("Zadejte jmeno: \n");
+  scanf("%49s", jmeno);
+
+  printf("Zadejte vek: ");
+  scanf("%d", &vek);
+  printf("\n");
+
+  printf("Zadejte pohlavi: ");
+  scanf("%49s", pohlavi);
+  printf("\n");
 }

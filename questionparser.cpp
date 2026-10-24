@@ -88,7 +88,7 @@ static bool parseAnswer(Question *question, const char *value) {
   } while (true);
 }
 
-void getParseQuestion(char **text, int count) {
+static void getParseQuestion(char **text, int count) {
   Question *tmp_questions = (Question *)realloc(questions, (questionCount + 1) * sizeof(Question));
   if (tmp_questions == NULL) {
     fprintf(stderr, "Memory allocation failed while parsing question %d\n", questionCount + 1);

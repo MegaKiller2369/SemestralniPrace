@@ -12,7 +12,11 @@ endif()
 project ("semestralka")
 
 # Přidejte zdrojový kód ke spustitelnému souboru tohoto projektu.
-add_executable (semestralka "semestralka.cpp" "semestralka.h")
+add_executable (semestralka
+  "semestralka.cpp" "semestralka.h"
+  "questionparser.cpp" "questionparser.h"
+  "utils.cpp" "utils.h"
+)
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)
   set_property(TARGET semestralka PROPERTY CXX_STANDARD 20)

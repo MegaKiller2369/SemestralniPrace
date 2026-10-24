@@ -17,7 +17,6 @@ typedef struct Question {
 extern Question *questions;
 extern int questionCount;
 
-void getParseQuestion(char **text, int count);
 void parseQuestions(FILE *file);
 
 #endif
