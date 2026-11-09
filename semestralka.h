@@ -1,4 +1,4 @@
-﻿#ifndef SEMESTRALKA_H
+#ifndef SEMESTRALKA_H
 #define SEMESTRALKA_H
 
 #include "questionparser.h"
@@ -10,9 +10,7 @@ extern char pohlavi[50];
 extern int test;
 extern int vek;
 
-extern FILE *testFile;
-
-int main();
+int main(void);
 void prihlaseniUzivatele(void);
 
 #endif
