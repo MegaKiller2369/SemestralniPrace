@@ -1,7 +1,8 @@
-﻿#include "semestralka.h"
+#include "semestralka.h"
 #include "questionparser.h"
 #include <stdbool.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 #define filename "./test1.txt"
 
@@ -10,22 +11,29 @@ char pohlavi[50] = "";
 int test = 0;
 int vek = 0;
 
-FILE *testFile = NULL;
-
-int main() {
-  testFile = fopen(filename, "r");
+int main(void) {
+  FILE *testFile = fopen(filename, "r");
   if (testFile == NULL) {
     printf("The file is not opened.");
     return 1;
   }
 
-  parseQuestions(testFile);
-  printf("Questions were parsed successfully!");
+  bool parsed = parseQuestions(testFile);
+  if (parsed) {
+    printf("Questions were parsed successfully!\n");
+  } else {
+    fprintf(stderr, "Questions could not all be parsed successfully.\n");
+  }
+
+  free(questions);
+  questions = NULL;
+  questionCount = 0;
 
   if (fclose(testFile) != 0) {
     perror("Error closing file");
     return 1;
   }
+
   /**
     printf("\nVyber si test:\n");
     printf("1 - Test 1\n");
@@ -68,7 +76,7 @@ int main() {
     }
     */
 
-  return 0;
+  return parsed ? 0 : 1;
 }
 
 void prihlaseniUzivatele(void) {
