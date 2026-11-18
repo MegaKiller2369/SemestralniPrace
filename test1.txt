@@ -28,3 +28,12 @@ TYPE: TRUE_FALSE
 TEXT: The Earth revolves around the Sun.
 ANSWER: TRUE
 [END]
+
+[QUESTION]
+TYPE: SINGLE
+TEXT: What is the capital of Slovakia?
+OPTION: Agartha
+OPTION: Bratislava
+OPTION: Rychnov Nad Kneznou
+ANSWER: 2
+[END]

@@ -1,0 +1,39 @@
+[QUESTION]
+TYPE: SINGLE
+TEXT: Which of these foods is a pulse?
+OPTION: Rice
+OPTION: Lentils
+OPTION: Butter
+ANSWER: 2
+[END]
+
+[QUESTION]
+TYPE: MULTIPLE
+TEXT: Which of these foods are good sources of protein?
+OPTION: Eggs
+OPTION: Beans
+OPTION: Sugar
+OPTION: Fish
+ANSWER: 1,2,4
+[END]
+
+[QUESTION]
+TYPE: TRUE_FALSE
+TEXT: Fruit and vegetables are sources of fibre.
+ANSWER: TRUE
+[END]
+
+[QUESTION]
+TYPE: TEXT
+TEXT: Complete the word: Milk, cheese and yoghurt are d____ products.
+ANSWER: dairy
+[END]
+
+[QUESTION]
+TYPE: SINGLE
+TEXT: Which mineral in milk and cheese helps keep bones healthy?
+OPTION: Calcium
+OPTION: Iron
+OPTION: Sodium
+ANSWER: 1
+[END]

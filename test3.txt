@@ -1,0 +1,36 @@
+[QUESTION]
+TYPE: SINGLE
+TEXT: What should you use to wash your hands?
+OPTION: Only a dry towel
+OPTION: Soap and water
+OPTION: Cooking oil
+ANSWER: 2
+[END]
+
+[QUESTION]
+TYPE: MULTIPLE
+TEXT: When should you wash your hands?
+OPTION: Before eating
+OPTION: After using the toilet
+OPTION: After handling raw meat
+OPTION: Only when dirt is visible
+ANSWER: 1,2,3
+[END]
+
+[QUESTION]
+TYPE: TRUE_FALSE
+TEXT: Smoking increases the risk of heart disease.
+ANSWER: TRUE
+[END]
+
+[QUESTION]
+TYPE: TEXT
+TEXT: Complete the word: Drinking enough fluids helps prevent d__________.
+ANSWER: dehydration
+[END]
+
+[QUESTION]
+TYPE: TRUE_FALSE
+TEXT: Regular physical activity can reduce the risk of heart disease.
+ANSWER: TRUE
+[END]

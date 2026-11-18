@@ -1,0 +1,39 @@
+[QUESTION]
+TYPE: SINGLE
+TEXT: Which component executes program instructions?
+OPTION: Monitor
+OPTION: CPU (Central Processing Unit)
+OPTION: Keyboard
+ANSWER: 2
+[END]
+
+[QUESTION]
+TYPE: MULTIPLE
+TEXT: Which of these are input devices?
+OPTION: Keyboard
+OPTION: Monitor without a touchscreen
+OPTION: Mouse
+OPTION: Printer
+ANSWER: 1,3
+[END]
+
+[QUESTION]
+TYPE: TRUE_FALSE
+TEXT: Ordinary RAM (Random Access Memory) keeps its contents after the computer loses power.
+ANSWER: FALSE
+[END]
+
+[QUESTION]
+TYPE: TEXT
+TEXT: Enter the three-letter abbreviation for Central Processing Unit.
+ANSWER: CPU
+[END]
+
+[QUESTION]
+TYPE: SINGLE
+TEXT: Which of these is an operating system?
+OPTION: Windows
+OPTION: Keyboard
+OPTION: Processor
+ANSWER: 1
+[END]

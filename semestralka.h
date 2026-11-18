@@ -11,6 +11,6 @@ extern int test;
 extern int vek;
 
 int main(void);
-void prihlaseniUzivatele(void);
+bool prihlaseniUzivatele(void);
 
 #endif

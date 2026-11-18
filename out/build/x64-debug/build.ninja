@@ -76,6 +76,15 @@ build CMakeFiles\semestralka.dir\utils.cpp.obj: CXX_COMPILER__semestralka_unscan
   TARGET_PDB = semestralka.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\semestralka.dir
 
+build CMakeFiles\semestralka.dir\test.cpp.obj: CXX_COMPILER__semestralka_unscanned_Debug C$:\Users\matej\source\repos\semestralka\test.cpp || cmake_object_order_depends_target_semestralka
+  CONFIG = Debug
+  FLAGS = /DWIN32 /D_WINDOWS /W3 /GR /EHsc /MDd /Ob0 /Od /RTC1 -std:c++20 -ZI
+  OBJECT_DIR = CMakeFiles\semestralka.dir
+  OBJECT_FILE_DIR = CMakeFiles\semestralka.dir
+  TARGET_COMPILE_PDB = CMakeFiles\semestralka.dir\
+  TARGET_PDB = semestralka.pdb
+  TARGET_SUPPORT_DIR = CMakeFiles\semestralka.dir
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target semestralka
@@ -84,7 +93,7 @@ build CMakeFiles\semestralka.dir\utils.cpp.obj: CXX_COMPILER__semestralka_unscan
 #############################################
 # Link the executable semestralka.exe
 
-build semestralka.exe: CXX_EXECUTABLE_LINKER__semestralka_Debug CMakeFiles\semestralka.dir\semestralka.cpp.obj CMakeFiles\semestralka.dir\questionparser.cpp.obj CMakeFiles\semestralka.dir\utils.cpp.obj | C$:\Program$ Files\Microsoft$ Visual$ Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\manifest\segmentheap.manifest
+build semestralka.exe: CXX_EXECUTABLE_LINKER__semestralka_Debug CMakeFiles\semestralka.dir\semestralka.cpp.obj CMakeFiles\semestralka.dir\questionparser.cpp.obj CMakeFiles\semestralka.dir\utils.cpp.obj CMakeFiles\semestralka.dir\test.cpp.obj | C$:\Program$ Files\Microsoft$ Visual$ Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\manifest\segmentheap.manifest
   CONFIG = Debug
   FLAGS = /DWIN32 /D_WINDOWS /W3 /GR /EHsc /MDd /Ob0 /Od /RTC1 -ZI
   LINK_FLAGS = /machine:x64 /debug /INCREMENTAL /subsystem:console
