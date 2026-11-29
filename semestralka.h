@@ -1,4 +1,3 @@
-
 #ifndef SEMESTRALKA_H
 #define SEMESTRALKA_H
 

@@ -11,7 +11,6 @@ typedef struct TestResult {
     bool completed;
 } TestResult;
 
-
 TestResult runTest(const Question* testQuestions, int count);
 
 #endif

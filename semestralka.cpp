@@ -22,7 +22,7 @@ int vek = 0;
 
 typedef struct TestInfo {
     const char* name;
-    const char* filename;
+    const char* fileBasename;
 } TestInfo;
 
 typedef struct ScoreRecord {
@@ -36,14 +36,25 @@ typedef struct ScoreRecord {
 } ScoreRecord;
 
 static const TestInfo availableTests[] = {
-    { "Mesta",    TEST_DIRECTORY "test1.txt" },
-    { "Jidlo",    TEST_DIRECTORY "test2.txt" },
-    { "Zdravi",   TEST_DIRECTORY "test3.txt" },
-    { "Pocitace", TEST_DIRECTORY "test4.txt" }
+    { "Mesta",    "test1.txt" },
+    { "Jidlo",    "test2.txt" },
+    { "Zdravi",   "test3.txt" },
+    { "Pocitace", "test4.txt" }
+};
+
+static const char* const fallbackDirectories[] = {
+    "",
+    TEST_DIRECTORY,
+    "C:\\Users\\matej\\source\\repos\\semestralka\\",
+    "..\\..\\..\\",
+    "..\\..\\..\\..\\"
 };
 
 #define TEST_COUNT \
     ((int)(sizeof(availableTests) / sizeof(availableTests[0])))
+
+#define FALLBACK_DIR_COUNT \
+    ((int)(sizeof(fallbackDirectories) / sizeof(fallbackDirectories[0])))
 
 static ScoreRecord* scoreboard = NULL;
 static int scoreboardCount = 0;
@@ -62,10 +73,6 @@ static void clearScoreboard(void)
     scoreboardCount = 0;
 }
 
-/*
- * Nacte jeden radek. Prilis dlouhy radek zahodi a vrati 1.
- * Vraci: 0 = OK, 1 = prilis dlouhy, -1 = konec vstupu/chyba.
- */
 static int readLine(char* buffer, int capacity)
 {
     if (fgets(buffer, capacity, stdin) == NULL) {
@@ -110,7 +117,6 @@ static void trim(char* text)
     text[length] = '\0';
 }
 
-/* Nacte neprazdny text. Vraci false pri konci vstupu nebo chybe. */
 static bool readUserText(const char* prompt, char* destination, int capacity)
 {
     for (;;) {
@@ -201,7 +207,6 @@ static void showMenu(void)
     printf("----------------------------------------\n");
 }
 
-/* Vraci 0 az TEST_COUNT, STATS_MENU_OPTION, nebo -1 pri konci vstupu/chybe. */
 static int readMenuChoice(void)
 {
     char input[MENU_INPUT_SIZE];
@@ -331,15 +336,36 @@ static void showStatistics(void)
     printf("========================================\n");
 }
 
+static FILE* openTestFile(const char* fileBasename, char* resolvedPath, size_t pathSize)
+{
+    for (int i = 0; i < FALLBACK_DIR_COUNT; i++) {
+        int written = snprintf(resolvedPath, pathSize, "%s%s",
+            fallbackDirectories[i], fileBasename);
+
+        if (written < 0 || (size_t)written >= pathSize) {
+            continue;
+        }
+
+        FILE* candidate = fopen(resolvedPath, "r");
+        if (candidate != NULL) {
+            return candidate;
+        }
+    }
+
+    snprintf(resolvedPath, pathSize, "%s%s", TEST_DIRECTORY, fileBasename);
+    return fopen(resolvedPath, "r");
+}
+
 static bool loadSelectedTest(const TestInfo* selectedTest)
 {
     clearQuestions();
 
-    FILE* file = fopen(selectedTest->filename, "r");
+    char resolvedPath[512];
+    FILE* file = openTestFile(selectedTest->fileBasename,
+        resolvedPath, sizeof(resolvedPath));
 
     if (file == NULL) {
-        fprintf(stderr, "Nelze otevrit soubor: %s\n",
-            selectedTest->filename);
+        fprintf(stderr, "Nelze otevrit soubor: %s\n", resolvedPath);
         perror("Duvod");
         return false;
     }

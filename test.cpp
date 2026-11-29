@@ -17,7 +17,6 @@ typedef enum {
     TEST_UNKNOWN
 } TestQuestionType;
 
-/* Odstrani bile znaky na zacatku a konci retezce. */
 static void trimWhitespace(char* text)
 {
     char* start = text;
@@ -37,11 +36,6 @@ static void trimWhitespace(char* text)
     text[length] = '\0';
 }
 
-/*
- * Nacte cely radek.
- * Prilis dlouhy vstup zahodi a vyzada novy.
- * Pri konci vstupu nebo chybe vrati false.
- */
 static bool readInputLine(char* buffer, int capacity)
 {
     for (;;) {
@@ -107,10 +101,6 @@ static TestQuestionType getQuestionType(const Question* question)
     return TEST_UNKNOWN;
 }
 
-/*
- * Zakladni kontrola dat pred spustenim celeho testu.
- * Detailni kontrola formatu souboru zustava parseru.
- */
 static bool isQuestionValid(
     const Question* question,
     TestQuestionType type
@@ -153,7 +143,6 @@ static bool isQuestionValid(
 
     return true;
 }
-
 
 static bool parseChoices(
     const char* input,
@@ -269,7 +258,6 @@ static void showQuestion(
     }
 }
 
-
 static bool askQuestion(
     const Question* question,
     TestQuestionType type,
@@ -337,7 +325,7 @@ static bool askQuestion(
 
             char expected[QUESTION_TEXT_SIZE];
 
-            strcpy(expected, question->textAnswer);
+            snprintf(expected, sizeof(expected), "%s", question->textAnswer);
             trimWhitespace(expected);
 
             *correct = compareStringsIgnoreCase(input, expected);
