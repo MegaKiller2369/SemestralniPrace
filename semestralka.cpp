@@ -10,9 +10,10 @@
 #include "questionparser.h"
 #include "test.h"
 
-#define TEST_DIRECTORY "C:\\Users\\matej\\source\\repos\\semestralka\\"
+#define TEST_DIRECTORY "C:\\Users\\matej\\OneDrive\\Desktop\\prace\\SemestralniPrace\\"
 #define REQUIRED_QUESTION_COUNT 5
 #define MENU_INPUT_SIZE 128
+#define STATS_MENU_OPTION 5
 
 char jmeno[50] = "";
 char pohlavi[50] = "";
@@ -24,6 +25,16 @@ typedef struct TestInfo {
     const char* filename;
 } TestInfo;
 
+typedef struct ScoreRecord {
+    char name[50];
+    int age;
+    char gender[50];
+    char testName[64];
+    int correctAnswers;
+    int totalQuestions;
+    double successRate;
+} ScoreRecord;
+
 static const TestInfo availableTests[] = {
     { "Mesta",    TEST_DIRECTORY "test1.txt" },
     { "Jidlo",    TEST_DIRECTORY "test2.txt" },
@@ -34,11 +45,21 @@ static const TestInfo availableTests[] = {
 #define TEST_COUNT \
     ((int)(sizeof(availableTests) / sizeof(availableTests[0])))
 
+static ScoreRecord* scoreboard = NULL;
+static int scoreboardCount = 0;
+
 static void clearQuestions(void)
 {
     free(questions);
     questions = NULL;
     questionCount = 0;
+}
+
+static void clearScoreboard(void)
+{
+    free(scoreboard);
+    scoreboard = NULL;
+    scoreboardCount = 0;
 }
 
 /*
@@ -175,11 +196,12 @@ static void showMenu(void)
         printf("%d - %s\n", i + 1, availableTests[i].name);
     }
 
+    printf("%d - Zobrazit vsechny statistiky\n", STATS_MENU_OPTION);
     printf("0 - Ukoncit program\n");
     printf("----------------------------------------\n");
 }
 
-/* Vraci 0 az TEST_COUNT, nebo -1 pri konci vstupu/chybe. */
+/* Vraci 0 az TEST_COUNT, STATS_MENU_OPTION, nebo -1 pri konci vstupu/chybe. */
 static int readMenuChoice(void)
 {
     char input[MENU_INPUT_SIZE];
@@ -201,14 +223,112 @@ static int readMenuChoice(void)
 
         trim(input);
 
-        if (input[0] < '0' || input[0] > '0' + TEST_COUNT ||
-            input[1] != '\0') {
-            printf("Zadej jedno cislo od 0 do %d.\n", TEST_COUNT);
+        if (input[1] != '\0' || !isdigit((unsigned char)input[0])) {
+            printf("Zadej jedno cislo: 0 az %d nebo %d.\n",
+                TEST_COUNT, STATS_MENU_OPTION);
             continue;
         }
 
-        return input[0] - '0';
+        int choice = input[0] - '0';
+        bool isValid = (choice == 0) ||
+            (choice >= 1 && choice <= TEST_COUNT) ||
+            (choice == STATS_MENU_OPTION);
+
+        if (!isValid) {
+            printf("Zadej jedno cislo: 0 az %d nebo %d.\n",
+                TEST_COUNT, STATS_MENU_OPTION);
+            continue;
+        }
+
+        return choice;
     }
+}
+
+static bool recordScore(const char* testName, const TestResult* result)
+{
+    if (result == NULL || !result->completed || result->totalQuestions <= 0) {
+        return false;
+    }
+
+    ScoreRecord* grown = (ScoreRecord*)realloc(
+        scoreboard, (size_t)(scoreboardCount + 1) * sizeof(ScoreRecord));
+
+    if (grown == NULL) {
+        fprintf(stderr, "Nepodarilo se ulozit vysledek do statistik.\n");
+        return false;
+    }
+
+    scoreboard = grown;
+
+    ScoreRecord* entry = &scoreboard[scoreboardCount];
+    memset(entry, 0, sizeof(*entry));
+    snprintf(entry->name, sizeof(entry->name), "%s", jmeno);
+    entry->age = vek;
+    snprintf(entry->gender, sizeof(entry->gender), "%s", pohlavi);
+    snprintf(entry->testName, sizeof(entry->testName), "%s", testName);
+    entry->correctAnswers = result->correctAnswers;
+    entry->totalQuestions = result->totalQuestions;
+    entry->successRate =
+        100.0 * (double)result->correctAnswers / (double)result->totalQuestions;
+
+    scoreboardCount++;
+    return true;
+}
+
+static int compareScoreRecords(const void* a, const void* b)
+{
+    const ScoreRecord* recA = (const ScoreRecord*)a;
+    const ScoreRecord* recB = (const ScoreRecord*)b;
+
+    if (recA->successRate > recB->successRate) {
+        return -1;
+    }
+
+    if (recA->successRate < recB->successRate) {
+        return 1;
+    }
+
+    if (recA->correctAnswers > recB->correctAnswers) {
+        return -1;
+    }
+
+    if (recA->correctAnswers < recB->correctAnswers) {
+        return 1;
+    }
+
+    return strcmp(recA->name, recB->name);
+}
+
+static void showStatistics(void)
+{
+    printf("\n========================================\n");
+    printf("        VSECHNY STATISTIKY (SCOREBOARD)\n");
+    printf("========================================\n");
+
+    if (scoreboardCount <= 0 || scoreboard == NULL) {
+        printf("Zatim nejsou ulozene zadne vysledky.\n");
+        printf("========================================\n");
+        return;
+    }
+
+    qsort(scoreboard, (size_t)scoreboardCount, sizeof(ScoreRecord),
+        compareScoreRecords);
+
+    for (int i = 0; i < scoreboardCount; i++) {
+        const ScoreRecord* rec = &scoreboard[i];
+        printf("%d. %s | Vek: %d | Pohlavi: %s | Test: %s | "
+            "Skore: %d/%d (%.1f %%)\n",
+            i + 1,
+            rec->name,
+            rec->age,
+            rec->gender,
+            rec->testName,
+            rec->correctAnswers,
+            rec->totalQuestions,
+            rec->successRate);
+    }
+
+    printf("========================================\n");
 }
 
 static bool loadSelectedTest(const TestInfo* selectedTest)
@@ -254,6 +374,8 @@ static bool loadSelectedTest(const TestInfo* selectedTest)
 int main(void)
 {
     if (!prihlaseniUzivatele()) {
+        clearScoreboard();
+
         if (ferror(stdin)) {
             fprintf(stderr, "\nChyba pri nacitani udaju uzivatele.\n");
             return EXIT_FAILURE;
@@ -269,6 +391,8 @@ int main(void)
         test = readMenuChoice();
 
         if (test == -1) {
+            clearScoreboard();
+
             if (ferror(stdin)) {
                 fprintf(stderr, "\nChyba pri cteni vstupu.\n");
                 return EXIT_FAILURE;
@@ -279,8 +403,14 @@ int main(void)
         }
 
         if (test == 0) {
+            clearScoreboard();
             printf("Program ukoncen.\n");
             return EXIT_SUCCESS;
+        }
+
+        if (test == STATS_MENU_OPTION) {
+            showStatistics();
+            continue;
         }
 
         const TestInfo* selectedTest = &availableTests[test - 1];
@@ -297,9 +427,12 @@ int main(void)
         clearQuestions();
 
         if (!result.completed) {
+            clearScoreboard();
             fprintf(stderr, "Test nebyl dokoncen.\n");
             return EXIT_FAILURE;
         }
+
+        recordScore(selectedTest->name, &result);
 
         printf("\nVracis se do nabidky testu.\n");
     }
